@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RailSmart - AI Train Booking with Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>    
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo" id="home-link">
+                    <i class="fas fa-train"></i>
+                    <span>RailSmart</span>
+                </div>
+                <div class="nav-links" id="nav-links">
+                    <a href="#" class="active" data-section="home">Home</a>
+                    <a href="#" data-section="book-tickets">Book Tickets</a>
+                    <a href="#" data-section="my-bookings">My Bookings</a>
+                    <!-- <a href="#" data-section="live-status">Live Status</a> -->
+                    <a href="#" data-section="contact">Contact</a>
+                </div>
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section class="page-section active" id="home">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Book Train Tickets Smarter with AI</h1>
+                    <p>Get personalized recommendations, optimal routes, and the best deals with our AI-powered booking system</p>
+                    
+                    <!-- Search Form -->
+                    <div class="search-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="from">From</label>
+                                <input type="text" id="from" placeholder="Departure station">
+                            </div>
+                            <div class="form-group">
+                                <label for="to">To</label>
+                                <input type="text" id="to" placeholder="Arrival station">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">Journey Date</label>
+                                <input type="date" id="date">
+                            </div>
+                            <div class="form-group">
+                                <label for="class">Class</label>
+                                <select id="class">
+                                    <option value="economy">Economy</option>
+                                    <option value="business">Business</option>
+                                    <option value="first">First Class</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-block" id="search-btn">Search Trains</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="container">
+            <h2 class="section-title">Available Trains</h2>
+            <div class="results-container" id="results">
+                <!-- Train cards will be generated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Book Tickets Section -->
+    <section class="page-section" id="book-tickets">
+        <div class="container">
+            <h2 class="section-title">Book Tickets</h2>
+            
+            <div id="booking-form-container">
+                <div class="search-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="book-from">From</label>
+                            <input type="text" id="book-from" placeholder="Departure station">
+                        </div>
+                        <div class="form-group">
+                            <label for="book-to">To</label>
+                            <input type="text" id="book-to" placeholder="Arrival station">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="book-date">Journey Date</label>
+                            <input type="date" id="book-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="book-class">Class</label>
+                            <select id="book-class">
+                                <option value="economy">Economy</option>
+                                <option value="business">Business</option>
+                                <option value="first">First Class</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="passengers">Passengers</label>
+                            <select id="passengers">
+                                <option value="1">1 Passenger</option>
+                                <option value="2">2 Passengers</option>
+                                <option value="3">3 Passengers</option>
+                                <option value="4">4 Passengers</option>
+                                <option value="5">5 Passengers</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="train-number">Train Number</label>
+                            <input type="text" id="train-number" readonly>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="passenger-name">Passenger Name</label>
+                            <input type="text" id="passenger-name" placeholder="Full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="passenger-age">Passenger Age</label>
+                            <input type="number" id="passenger-age" placeholder="Age">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="passenger-gender">Gender</label>
+                            <select id="passenger-gender">
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-number">Contact Number</label>
+                            <input type="tel" id="contact-number" placeholder="Phone number">
+                        </div>
+                    </div>
+                    
+                    <!-- Payment Options -->
+                    <h3 style="margin: 20px 0 15px;">Select Payment Method</h3>
+                    <div class="payment-options">
+                        <div class="payment-option selected" data-method="card">
+                            <i class="fas fa-credit-card"></i>
+                            <p>Credit/Debit Card</p>
+                        </div>
+                        <div class="payment-option" data-method="upi">
+                            <i class="fas fa-mobile-alt"></i>
+                            <p>UPI</p>
+                            <input type="text" id="upi-id" placeholder="Enter UPI ID" style="margin-top: 10px; display: none; width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                        <div class="payment-option" data-method="netbanking">
+                            <i class="fas fa-university"></i>
+                            <p>Net Banking</p>
+                            <input type="text" id="bank-name" placeholder="Enter Bank Name" style="margin-top: 10px; display: none; width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 5px;">
+                            <input type="text" id="account-number" placeholder="Enter Account Number" style="margin-top: 10px; display: none; width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 5px;">
+                            <input type="text" id="account-holder" placeholder="Enter Account Holder Name" style="margin-top: 10px; display: none; width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                        <div class="payment-option" data-method="Wallet">
+                            <i class="fas fa-wallet"></i>
+                            <p>Wallet</p>
+                           <input type="text" id="Wallet" placeholder="Enter name" style="margin-top: 10px; display: none; width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 5px;">
+                           <input type="text" id="Wallet" placeholder="Enter phone number" style="margin-top: 10px; display: none; width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 5px;">
+                        
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-block" id="confirm-booking-btn">Proceed to Payment</button>
+                </div>
+            </div>
+            
+            <div id="booking-confirmation" style="display: none;">
+                <div class="booking-confirmation">
+                    <div class="confirmation-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>Booking Confirmed!</h2>
+                    <p>Your ticket has been successfully booked. Details have been sent to your email.</p>
+                    <div class="confirmation-actions">
+                        <button class="btn btn-primary" id="view-booking-btn">View Booking</button>
+                        <button class="btn" id="new-booking-btn">Book Another Ticket</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Bookings Section -->
+    <section class="page-section" id="my-bookings">
+        <div class="container">
+            <h2 class="section-title">My Bookings</h2>
+            
+            <div class="booking-card">
+                <div class="booking-info">
+                    <h3>Rajdhani Express (#12301)</h3>
+                    <p>New Delhi to Mumbai</p>
+                    <p>Date: 15 Aug 2025 | Departure: 16:00</p>
+                    <p>Passengers: 2 | Class: First AC</p>
+                    <p>Booking ID: RS789456123 | Fare: ₹5,700</p>
+                </div>
+                <div class="booking-actions">
+                    <span class="status confirmed">Confirmed</span>
+                    <button class="btn btn-primary view-ticket-btn" data-booking-id="RS789456123">View Ticket</button>
+                    <button class="btn cancel-ticket-btn" data-booking-id="RS789456123" data-fare="5700">Cancel</button>
+                </div>
+            </div>
+            
+            <div class="booking-card">
+                <div class="booking-info">
+                    <h3>Shatabdi Express (#12002)</h3>
+                    <p>Mumbai to Ahmedabad</p>
+                    <p>Date: 22 Aug 2025 | Departure: 14:30</p>
+                    <p>Passengers: 1 | Class: Executive</p>
+                    <p>Booking ID: RS321654987 | Fare: ₹1,950</p>
+                </div>
+                <div class="booking-actions">
+                    <span class="status pending">Pending</span>
+                    <button class="btn btn-primary">Pay Now</button>
+                    <button class="btn cancel-ticket-btn" data-booking-id="RS321654987" data-fare="1950">Cancel</button>
+                </div>
+            </div>
+            
+            <div class="booking-card">
+                <div class="booking-info">
+                    <h3>Duronto Express (#12213)</h3>
+                    <p>Bangalore to Chennai</p>
+                    <p>Date: 05 Sep 2025 | Departure: 12:15</p>
+                    <p>Passengers: 3 | Class: Second AC</p>
+                    <p>Booking ID: RS159753468 | Fare: ₹5,250</p>
+                </div>
+                <div class="booking-actions">
+                    <span class="status cancelled">Cancelled</span>
+                    <button class="btn view-ticket-btn" data-booking-id="RS159753468">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Status Section -->
+    <section class="page-section" id="live-status">
+        <div class="container">
+            <h2 class="section-title">Check Live Train Status</h2>
+            
+            <div class="status-search">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="status-train-number">Train Number or Name</label>
+                        <input type="text" id="status-train-number" placeholder="e.g. 12301 or Rajdhani Express">
+                    </div>
+                    <div class="form-group">
+                        <label for="status-date">Date</label>
+                        <input type="date" id="status-date">
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-block" id="status-check-btn">Check Status</button>
+            </div>
+            
+            <div class="status-result">
+                <h3>Rajdhani Express (12301) - Live Status</h3>
+                <p>New Delhi to Mumbai | Today, 15 Aug 2025</p>
+                
+                <div class="status-info">
+                    <div class="status-detail">
+                        <p><strong>Current Status:</strong> Running</p>
+                        <p><strong>Last Location:</strong> Kota Junction (KOTA)</p>
+                        <p><strong>Expected Arrival:</strong> On Time (08:00)</p>
+                    </div>
+                    <div class="status-detail">
+                        <p><strong>Delay:</strong> 15 minutes</p>
+                        <p><strong>Distance Covered:</strong> 765 km / 1380 km</p>
+                        <p><strong>Current Speed:</strong> 85 km/h</p>
+                    </div>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress"></div>
+                </div>
+                
+                <div class="stations-list">
+                    <div class="station-point passed"></div>
+                    <div class="station-point passed"></div>
+                    <div class="station-point passed"></div>
+                    <div class="station-point active"></div>
+                    <div class="station-point"></div>
+                    <div class="station-point"></div>
+                    
+                    <span class="station-name" style="left: 0;">NDLS</span>
+                    <span class="station-name" style="left: 20%;">MTJ</span>
+                    <span class="station-name" style="left: 40%;">BPL</span>
+                    <span class="station-name" style="left: 60%;">KOTA</span>
+                    <span class="station-name" style="left: 80%;">RTM</span>
+                    <span class="station-name" style="left: 100%;">MMCT</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="page-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <h3><i class="fas fa-headset"></i> Customer Support</h3>
+                        <p>Our customer support team is available 24/7 to help with your travel needs.</p>
+                        <p><strong>Phone:</strong> +1 (800) 123-4567</p>
+                        <p><strong>Email:</strong> support@railsmart.com</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-map-marker-alt"></i> Office Address</h3>
+                        <p>RailSmart Technologies Inc.</p>
+                        <p>123 Tech Park Boulevard</p>
+                        <p>San Francisco, CA 94107</p>
+                        <p>United States</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-clock"></i> Business Hours</h3>
+                        <p><strong>Monday-Friday:</strong> 9:00 AM - 6:00 PM</p>
+                        <p><strong>Saturday:</strong> 10:00 AM - 4:00 PM</p>
+                        <p><strong>Sunday:</strong> Closed</p>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" placeholder="What is this regarding?">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button class="btn btn-primary btn-block">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant -->
+    <div class="ai-assistant">
+        <button class="assistant-btn" id="assistant-btn">
+            <i class="fas fa-robot"></i>
+        </button>
+        <div class="chat-container" id="chat-container">
+            <div class="chat-header">
+                <h3><i class="fas fa-robot"></i> RailSmart Assistant</h3>
+                <button class="close-chat" id="close-chat">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot">
+                    Hello! I'm your RailSmart assistant. How can I help you with your train booking today?
+                </div>
+            </div>
+            <div class="suggestion-chips">
+                <div class="chip" data-query="Book a ticket">Book a ticket</div>
+                <div class="chip" data-query="Best trains to Mumbai">Best trains to Mumbai</div>
+                <div class="chip" data-query="Cancel my booking">Cancel my booking</div>
+                <div class="chip" data-query="Payment options">Payment options</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="user-input" placeholder="Type your message here...">
+                <button class="send-btn" id="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Ticket Modal -->
+    <div class="modal" id="ticket-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>E-Ticket</h2>
+                <button class="close-modal" id="close-ticket-modal">&times;</button>
+            </div>
+            <div class="ticket-details">
+                <div class="ticket-row">
+                    <span class="ticket-label">Booking ID:</span>
+                    <span id="ticket-booking-id">RS789456123</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Train:</span>
+                    <span id="ticket-train">Rajdhani Express (12301)</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Route:</span>
+                    <span id="ticket-route">New Delhi to Mumbai</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Date:</span>
+                    <span id="ticket-date">15 Aug 2025</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Departure:</span>
+                    <span id="ticket-departure">16:00</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Arrival:</span>
+                    <span id="ticket-arrival">08:00 (next day)</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Passenger:</span>
+                    <span id="ticket-passenger">Rahul Sharma (Adult)</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Class:</span>
+                    <span id="ticket-class">First AC</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Coach:</span>
+                    <span id="ticket-coach">B2</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Seat:</span>
+                    <span id="ticket-seat">25</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Fare:</span>
+                    <span id="ticket-fare">₹2,850</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Status:</span>
+                    <span id="ticket-status" class="status confirmed">Confirmed</span>
+                </div>
+            </div>
+            <div class="ticket-qr">
+                <p>Show this QR code at the station</p>
+                <div style="width: 150px; height: 150px; background: #eee; margin: 10px auto; display: flex; justify-content: center; align-items: center;">
+                    <i class="fas fa-qrcode" style="font-size: 100px; color: #333;"></i>
+                </div>
+                <p>RS789456123</p>
+            </div>
+            <div class="ticket-actions">
+                <button class="btn btn-primary" id="download-ticket">Download Ticket</button>
+                <button class="btn" id="close-ticket">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancellation Modal -->
+    <div class="modal" id="cancellation-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cancel Ticket</h2>
+                <button class="close-modal" id="close-cancellation-modal">&times;</button>
+            </div>
+            <div class="ticket-details">
+                <div class="ticket-row">
+                    <span class="ticket-label">Booking ID:</span>
+                    <span id="cancel-booking-id">RS789456123</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Train:</span>
+                    <span id="cancel-train">Rajdhani Express (12301)</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Route:</span>
+                    <span id="cancel-route">New Delhi to Mumbai</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Date:</span>
+                    <span id="cancel-date">15 Aug 2025</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Passenger:</span>
+                    <span id="cancel-passenger">Rahul Sharma</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Fare:</span>
+                    <span id="cancel-fare">₹2,850</span>
+                </div>
+                
+                <div class="cancellation-charge">
+                    <h3>Cancellation Charges Apply</h3>
+                    <p>As per railway rules, cancellation fee is deducted based on when you cancel</p>
+                    <div class="charge-amount" id="cancel-charge">₹285</div>
+                    <p>Refund Amount: <strong id="cancel-refund">₹2,565</strong></p>
+                </div>
+            </div>
+            <div class="ticket-actions">
+                <button class="btn btn-primary" id="confirm-cancel">Confirm Cancellation</button>
+                <button class="btn" id="close-cancel">Don't Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>RailSmart</h3>
+                    <p>AI-powered train ticket booking system that makes travel planning effortless and efficient.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-section="home">Home</a></li>
+                        <li><a href="#" data-section="book-tickets">Book Tickets</a></li>
+                        <li><a href="#" data-section="my-bookings">My Bookings</a></li>
+                        <li><a href="#" data-section="live-status">Live Status</a></li>
+                        <li><a href="#" data-section="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to get special offers and travel tips</p>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your email address">
+                        </div>
+                        <button class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 RailSmart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+</html>
